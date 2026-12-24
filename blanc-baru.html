@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>blanc space n coffee — Cibubur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:#FDFBF7;color:#1A1A1A}
+  a{text-decoration:none;color:inherit}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:10;background:#FDFBF7;border-bottom:1px solid #EDE4D3;display:flex;justify-content:space-between;align-items:center;padding:12px 5%}
+  nav img{height:38px;width:auto;display:block}
+  .nav-links{display:flex;gap:24px;font-size:12px;font-weight:700;letter-spacing:1px}
+  .btn-hitam{background:#1A1A1A;color:white;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600}
+
+  /* HERO - CUMA PAKE FOTO BLANC ASLI */
+  .hero{padding:40px 5% 20px;text-align:center}
+  .pill{display:inline-block;background:#FCECEC;border:1px solid #F3C6C6;padding:6px 14px;border-radius:999px;font-size:11px;letter-spacing:1.5px;font-weight:700}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,9vw,90px);line-height:0.95;letter-spacing:-2px;margin:18px 0 12px}
+  .hero h1 em{font-weight:500;color:#7A5A4A}
+  .hero p{max-width:520px;margin:0 auto;color:#666;font-size:15px}
+  .hero-img{margin:28px auto 0;max-width:1000px;height:520px;border-radius:24px;overflow:hidden;background:#EDE4D3}
+  .hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+  .hero-caption{margin-top:10px;font-size:12px;color:#999;letter-spacing:0.5px}
+
+  /* MARQUEE */
+  .marquee{
+  background:#111;
+  color:#fff;
+  overflow:hidden;
+  white-space:nowrap;
+  padding:12px 0;
+}
+.marquee-track{
+  display:inline-flex;
+  animation:geser 18s linear infinite;
+}
+.marquee-track span{
+  font-size:13px;
+  letter-spacing:2px;
+  padding-right:40px;
+}
+@keyframes geser{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+  /* MENU - TANPA FOTO LUAR, PAKE WARNA + EMOJI */
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.menu-card{background:#fff;border-radius:20px;overflow:hidden}
+.menu-card img{width:100%;height:230px;object-fit:cover;display:block}
+.menu-body{padding:20px}
+.badge{background:#f7e3e3;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.menu-body h3{margin:12px 0 8px}
+.menu-body p{color:#666;line-height:1.5}
+.menu-price{display:flex;justify-content:space-between;font-weight:700;margin-top:16px}
+@media(max-width:768px){.menu-grid{grid-template-columns:1fr}}
+  /* COZY - PAKE FOTO HERO LAGI, TAPI DI-CROP BEDA */
+  .cozy{background:#EDE4D3;border-radius:24px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:10px}
+  .cozy-img{height:320px;border-radius:16px;overflow:hidden}
+  .cozy-img img{width:100%;height:100%;object-fit:cover;object-position:center 65%}
+  .cozy h2{font-family:'Playfair Display',serif;font-size:32px;line-height:1.1;margin-bottom:12px}
+  .cozy ul{list-style:none;margin-top:14px;display:grid;gap:9px;font-size:14px}
+
+  /* VISIT */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .box{background:#1A1A1A;color:white;border-radius:20px;padding:26px}
+  .box.putih{background:white;color:#1A1A1A;border:1px solid #EEE}
+  .box h3{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px}
+  .btn{display:inline-block;margin-top:14px;background:white;color:black;padding:11px 18px;border-radius:999px;font-weight:700;font-size:13px}
+  .btn.hijau{background:#25D366;color:white}
+  footer{padding:26px 5%;text-align:center;font-size:12px;color:#999;border-top:1px solid #EEE}
+
+  @media(max-width:768px){.grid{grid-template-columns:1fr 1fr}.cozy,.visit{grid-template-columns:1fr}.nav-links{display:none}.hero-img{height:380px}}
+  @media(max-width:480px){.grid{grid-template-columns:1fr}}
+  /* FIX MENU BLANC */
+nav img{height:38px !important;width:auto !important}
+.section{padding:50px 5% !important;max-width:1100px;margin:0 auto !important}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.filter button{border:1px solid #DDD;background:white;padding:8px 16px;border-radius:999px;font-size:13px;cursor:pointer}
+.filter button.active{background:#1A1A1A;color:white}
+.grid{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:16px !important}
+.card{background:white;border:1px solid #EEE;border-radius:20px;overflow:hidden}
+.card img{width:100% !important;height:240px !important;object-fit:cover !important;display:block}
+.card-body{padding:16px}
+@media(max-width:768px){.grid{grid-template-columns:1fr 1fr !important}}
+@media(max-width:480px){.grid{grid-template-columns:1fr !important}}
+
+/* MENU GERAK PAS DI-CURSOR */
+.card{
+  transition:transform .35s ease, box-shadow .35s ease;
+  cursor:pointer;
+}
+.card img{
+  transition:transform .5s ease;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 18px 35px rgba(0,0,0,.14);
+}
+.card:hover img{
+  transform:scale(1.07);
+}
+.card:hover h3{
+  color:#7A5A4A;
+}
+.menu-card{transition:transform .35s ease,box-shadow .35s ease;cursor:pointer}
+.menu-card img{transition:transform .5s ease}
+.menu-card:hover{transform:translateY(-8px);box-shadow:0 18px 35px rgba(0,0,0,.14)}
+.menu-card:hover img{transform:scale(1.07)}
+.menu-card:hover h3{color:#7A5A4A}
+.food-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn-food{flex:1;text-align:center;padding:12px 14px;border-radius:999px;color:white;font-weight:700;font-size:13px;white-space:nowrap;transition:transform .25s ease}
+.btn-food:hover{transform:translateY(-3px)}
+.btn-food.grab{background:#00B14F}
+.btn-food.gofood{background:#EE2737}
+</style>
+</head>
+<body>
+
+<nav>
+  <!-- LOGO BLANC ASLI -->
+  <div class="nav-links"><a href="#menu">MENU</a><a href="#cozy">OUR CORNER</a><a href="#visit">VISIT</a></div>
+  <a href="https://wa.me/6281234567890" class="btn-hitam">Order via WA →</a>
+</nav>
+
+<section class="hero">
+  <span class="pill">☁️ YOUR LITTLE COZY CORNER — CIBUBUR</span>
+  <h1>fill in<br><em>the blanc.</em></h1>
+  <p>Meja putih, sofa abu, kopi anget. Tempat paling tenang di Cibubur buat kerja, nugas, atau sekedar kabur dari macet.</p>
+  <!-- FOTO HERO BLANC ASLI - FOTO DALEM CAFE -->
+  <div class="hero-img"><img src="yes.jpg" alt="Dalem Blanc Space N Coffee"></div>
+  <p class="hero-caption">Foto asli: Dalem Blanc, Ruko Kranggan Permai, Cibubur</p>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>OPEN EVERYDAY 08.00 - 22.00 ✦ AREN LATTE ✦ LAVENDER LATTE ✦ BASQUE BURNT CHEESECAKE ✦&nbsp;</span>
+    <span>OPEN EVERYDAY 08.00 - 22.00 ✦ AREN LATTE ✦ LAVENDER LATTE ✦ BASQUE BURNT CHEESECAKE ✦&nbsp;</span>
+  </div>
+</div>
+
+<section class="section" id="menu">
+  <p style="letter-spacing:2px;font-size:11px;color:#999">OUR MENU</p>
+  <h2>Best Seller di Blanc</h2>
+  
+  </div>
+  <div class="menu-grid">
+
+  <!-- 1 -->
+  <div class="menu-card">
+    <img src="mapis.jpg" alt="Matcha Pistachio">
+    <div class="menu-body">
+      <span class="badge">★ BEST SELLER</span>
+      <h3>Matcha Pistachio</h3>
+      <p>Matcha premium ketemu pistachio creamy yang nutty. Sekali coba, susah balik ke matcha biasa.</p>
+      <div class="menu-price"><span>Rp 32.000</span><span>→</span></div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="menu-card">
+    <img src="ube.jpg" alt="Ube Matcha">
+    <div class="menu-body">
+      <span class="badge">★ BEST SELLER</span>
+      <h3>Ube Matcha</h3>
+      <p>Ube ungu yang manis lembut, dilayer matcha di atasnya. Cantik buat difoto, nagih buat diminum.</p>
+      <div class="menu-price"><span>Rp 32.000</span><span>→</span></div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="menu-card">
+    <img src="kopi.jpg" alt="Coffee Latte">
+    <div class="menu-body">
+      <h3>Coffee Latte</h3>
+      <p>Espresso bold ketemu susu creamy, smooth di setiap tegukan. Temen paling aman buat nugas &amp; WFC.</p>
+      <div class="menu-price"><span>Rp 28.000</span><span>→</span></div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="menu-card">
+    <img src="blumat.jpg" alt="Blueberry Matcha Cheesecake">
+    <div class="menu-body">
+      <h3>Blueberry Matcha</h3>
+      <p>Cheesecake lembut dengan flavour matcha, ditambah blueberry segar di atasnya. Manis, earthy, balance.</p>
+      <div class="menu-price"><span>Rp 35.000</span><span>→</span></div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="menu-card">
+    <img src="blukek.jpg" alt="Blueberry Cheesecake">
+    <div class="menu-body">
+      <span class="badge">★ BEST SELLER</span>
+      <h3>Blueberry Cheesecake</h3>
+      <p>Cheesecake creamy dengan saus blueberry asam-manis. Yang ini paling cepet habis di etalase.</p>
+      <div class="menu-price"><span>Rp 35.000</span><span>→</span></div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="menu-card">
+    <img src="dubai.jpg" alt="Dubai Chewy Cookie">
+    <div class="menu-body">
+      <span class="badge">MENU BARU</span>
+      <h3>Dubai Chewy Cookie</h3>
+      <p>Cookie chewy coklat dengan isian pistachio ala Dubai yang lagi viral. Lumer di tengah, wajib coba.</p>
+      <div class="menu-price"><span>Rp 25.000</span><span>→</span></div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<section class="section" id="cozy">
+  <div class="cozy">
+    <!-- PAKE FOTO HERO LAGI, TAPI FOKUSNYA BEDA -->
+    <div class="cozy-img"><img src="hh.jpg" alt="Cozy corner Blanc"></div>
+    <div>
+      <p style="font-size:11px;letter-spacing:2px;color:#8A7A6A">WHY BLANC?</p>
+      <h2>Bukan cuma cafe,<br>tapi cozy corner lo.</h2>
+      <p style="color:#666;font-size:14px">Dari ruko kosong di Cibubur, kita ubah jadi ruangan putih yang tenang. Buat lo yang mau WFC, nugas, atau sekedar kabur dari macet Transyogi.</p>
+      <ul>
+        <li>🤍 Meja putih + sofa abu, nyaman buat WFC seharian</li>
+        <li>📸 Spot foto neon pink "fill in the.blanc"</li>
+        <li>📚 Rak buku + pojok baca yang tenang</li>
+        <li>🥐 Morning Bundling 08.00 - 12.00: Croissant + Coffee lebih hemat</li>
+      </ul>
+    </div>
+  </div>
+  <div class="visit" id="visit">
+    <div class="box">
+      <h3>Visit Us</h3>
+      <p style="opacity:.85">Ruko Kranggan Permai, Cibubur<br>Open Everyday<br><b>08.00 - 22.00 WIB</b></p>
+      <a href="https://maps.app.goo.gl/JbKmp1JbqP1dWLp29" target="_blank" class="btn">Buka di Google Maps →</a>
+    </div>
+    <div class="box putih">
+      <h3>Follow & Order</h3>
+      <p style="color:#666">DM di Instagram buat reservasi meja / order hampers.</p>
+      <a href="https://instagram.com/blanc_ncoffee" target="_blank" class="btn" style="background:#1A1A1A;color:white">@blanc_ncoffee ↗</a>
+      <a href="https://wa.me/6281399686215" class="btn hijau">Chat WhatsApp</a>
+      <div class="food-btns">
+  <a href="#" target="_blank" class="btn-food grab">🟢 Order di GrabFood</a>
+  <a href="#" target="_blank" class="btn-food gofood">🔴 Order di GoFood</a>
+</div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 blanc space n coffee — Cibubur • Your little cozy corner 🤍</footer>
+
+<script>
+function filterMenu(cat, btn){
+  document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#menuGrid .card').forEach(card=>{
+    card.style.display = (cat==='all' || card.dataset.cat===cat) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
